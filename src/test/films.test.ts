@@ -33,21 +33,22 @@ function readWebpSize(filePath: string): { width: number; height: number } {
 }
 
 describe('portfolio data integrity', () => {
-  it('has 7 unique films matching expected titles', () => {
-    expect(films).toHaveLength(7);
+  it('has 22 unique films matching expected homepage order and titles', () => {
+    expect(films).toHaveLength(22);
     const slugs = new Set(films.map((f) => f.slug));
     expect(slugs.size).toBe(films.length);
 
     const titles = films.map(filmDisplayTitle);
-    expect(titles).toEqual([
-      'Karan Aujla "Sifar Safar"',
+    expect(titles.slice(0, 7)).toEqual([
       'Karan Aujla "Top Fella"',
-      'Arjan Dhillon "One Call Away" feat. Jazzy B',
       'Arjan Dhillon "Said & Done" Qarn Mallhi',
-      'Karan Aujla "Winning Speech"',
       'Karan Aujla "Softly"',
-      'Arjan Dhillon "Counting Gems"',
+      'Coachella Documentary ft. Diljit Dosanjh',
+      'Karan Aujla "Winning Speech"',
+      'Spotify Gal Baat ft. Amrinder Gill',
+      'Arjan Dhillon "One Call Away" feat. Jazzy B',
     ]);
+    expect(titles.at(-1)).toBe('Karan Aujla "Who They"');
   });
 
   it('sorts producer gallery newest-first', () => {
@@ -55,8 +56,8 @@ describe('portfolio data integrity', () => {
     for (let i = 1; i < timestamps.length; i++) {
       expect(timestamps[i - 1]!).toBeGreaterThanOrEqual(timestamps[i]!);
     }
-    expect(productionFilms[0]?.slug).toBe('said-and-done');
-    expect(productionFilms.at(-1)?.slug).toBe('softly');
+    expect(productionFilms[0]?.slug).toBe('spotify-gal-baat');
+    expect(productionFilms.at(-1)?.slug).toBe('on-top');
   });
 
   it('verifies all stills exist on disk with matching dimensions', () => {
@@ -75,7 +76,7 @@ describe('portfolio data integrity', () => {
   });
 
   it('generates SEO metadata, JSON-LD, and prerender routes', () => {
-    expect(getPrerenderRoutes()).toHaveLength(10);
+    expect(getPrerenderRoutes()).toHaveLength(25);
     expect(getPrerenderRoutes()).toContain('/about');
     expect(getPageMeta('/about').title).toBe('About — Brownwest Originals');
     const meta = getPageMeta('/counting-gems');

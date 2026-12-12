@@ -126,12 +126,6 @@ main:focus { outline: none; }
   background-size: 200% 100%;
   animation: tile-shimmer 1.3s linear infinite;
 }
-/* Preserve headroom on ultra-wide displays, even when the film strip is very shallow. */
-@media (min-aspect-ratio: 19/10) {
-  [data-page=""] .film-tile:first-of-type img { object-position: 50% max(50%, -23.6vw); }
-  [data-page=""] .film-tile:nth-of-type(2) img { object-position: 50% max(50%, -10.2vw); }
-  [data-page=""] .film-tile:nth-of-type(4) img { object-position: 50% 66%; }
-}
 .film-tile:focus-visible, .player-poster:focus-visible { outline-offset: -4px; }
 .film-tile h2 {
   pointer-events: none;

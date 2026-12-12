@@ -18,20 +18,25 @@ describe('Brownwest Originals App', () => {
     expect(directorNav).toHaveAttribute('aria-current', 'page');
 
     const firstBanner = screen.getByRole('link', {
-      name: /Watch Karan Aujla "Sifar Safar" on YouTube/i,
+      name: /Watch Karan Aujla "Top Fella" on YouTube/i,
     });
     expect(firstBanner).toHaveAttribute(
       'href',
-      'https://www.youtube.com/watch?v=TU1HQnU_9ME',
+      'https://www.youtube.com/watch?v=V1aGtu68hC4',
     );
     expect(firstBanner).toHaveAttribute('target', '_blank');
     expect(firstBanner).toHaveAttribute('rel', 'noopener noreferrer');
 
     expect(
       screen.getByRole('link', {
-        name: /Watch Arjan Dhillon "Counting Gems" on YouTube/i,
+        name: /Watch Coachella Documentary ft\. Diljit Dosanjh on YouTube/i,
       }),
-    ).toHaveAttribute('href', 'https://www.youtube.com/watch?v=XbsShkWWMV0');
+    ).toHaveAttribute('href', 'https://www.youtube.com/watch?v=-JCf5fIVRNA');
+    expect(
+      screen.getByRole('link', {
+        name: /Watch Karan Aujla "Who They" on YouTube/i,
+      }),
+    ).toHaveAttribute('href', 'https://www.youtube.com/watch?v=wBw6Leb5F2U');
   });
 
   it('renders Producer gallery sorted by date with director credits', () => {
