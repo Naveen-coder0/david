@@ -3,6 +3,7 @@ import { Route, Routes, useLocation } from 'react-router-dom';
 import { Header } from './components/Header';
 import { PageLoader } from './components/PageLoader';
 import { RouteProgress } from './components/RouteProgress';
+import { useParallax } from './hooks/useParallax';
 import { useReducedMotion } from './hooks/useReducedMotion';
 import { useReveal } from './hooks/useReveal';
 import { getPageMeta, normalizeRoutePath } from './lib/seo';
@@ -126,6 +127,7 @@ export function App() {
   }, [location.pathname, reducedMotion]);
 
   useReveal(mainRef, location.pathname, ready || reducedMotion, reducedMotion);
+  useParallax(mainRef, location.pathname, ready || reducedMotion, reducedMotion);
 
   const mainClass = entering ? `${type} is-entering` : type;
 
