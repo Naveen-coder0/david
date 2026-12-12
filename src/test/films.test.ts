@@ -40,8 +40,8 @@ describe('portfolio data integrity', () => {
 
     const titles = films.map(filmDisplayTitle);
     expect(titles.slice(0, 7)).toEqual([
-      'Karan Aujla "Top Fella"',
       'Arjan Dhillon "Said & Done" Qarn Mallhi',
+      'Karan Aujla "Top Fella"',
       'Karan Aujla "Softly"',
       'Diljit Dosanjh "Coachella Story"',
       'Karan Aujla "Winning Speech"',

@@ -128,21 +128,6 @@ export const studio: StudioConfig = {
 
 export const films: readonly Film[] = [
   {
-    slug: 'top-fella',
-    video: 'V1aGtu68hC4',
-    artist: 'Karan Aujla',
-    song: 'Top Fella',
-    director: 'Mani Mallhi',
-    date: '2026-04-30T04:29:46-07:00',
-    duration: 'PT3M18S',
-    position: '50% 45%',
-    mobile: '65% 45%',
-    production: '50% 41%',
-    productionMobile: '76% 41%',
-    poster: 'top-fella',
-    posterPosition: '50% 45%',
-  },
-  {
     slug: 'said-and-done',
     video: 'mD_IvsomgLc',
     artist: 'Arjan Dhillon',
@@ -157,6 +142,21 @@ export const films: readonly Film[] = [
     production: '50% 55%',
     poster: 'said-and-done',
     posterPosition: '50% 42%',
+  },
+  {
+    slug: 'top-fella',
+    video: 'V1aGtu68hC4',
+    artist: 'Karan Aujla',
+    song: 'Top Fella',
+    director: 'Mani Mallhi',
+    date: '2026-04-30T04:29:46-07:00',
+    duration: 'PT3M18S',
+    position: '50% 45%',
+    mobile: '65% 45%',
+    production: '50% 41%',
+    productionMobile: '76% 41%',
+    poster: 'top-fella',
+    posterPosition: '50% 45%',
   },
   {
     slug: 'softly',
