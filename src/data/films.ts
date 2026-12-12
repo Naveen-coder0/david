@@ -78,7 +78,7 @@ export const STILL_DIMENSIONS = {
   'winning-speech-production': { width: 1280, height: 720 },
   'winning-speech': { width: 1024, height: 617 },
   'wytb-production': { width: 1280, height: 720 },
-  'wytb': { width: 1280, height: 720 },
+  'wytb': { width: 1024, height: 584 },
   'yeah-naah-production': { width: 1280, height: 720 },
   'yeah-naah': { width: 1280, height: 720 },
 } as const;
@@ -329,11 +329,11 @@ export const films: readonly Film[] = [
     director: 'Qarn Mallhi',
     date: '2022-11-24T21:30:10-08:00',
     duration: 'PT3M26S',
-    position: '55% 32%',
-    mobile: '55% 32%',
+    position: '50% 48%',
+    mobile: '52% 48%',
     production: '50% 30%',
     poster: 'wytb',
-    posterPosition: '55% 32%',
+    posterPosition: '50% 48%',
   },
   {
     slug: 'yeah-naah',
