@@ -28,7 +28,7 @@ describe('Brownwest Originals App', () => {
     ).toBeInTheDocument();
 
     const firstBanner = screen.getByRole('link', {
-      name: /Watch Arjan Dhillon "Said & Done" Qarn Mallhi on YouTube/i,
+      name: /Watch Arjan Dhillon & Qarn Mallhi "Said & Done" on YouTube/i,
     });
     expect(firstBanner).toHaveAttribute(
       'href',

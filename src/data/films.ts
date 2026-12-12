@@ -130,9 +130,8 @@ export const films: readonly Film[] = [
   {
     slug: 'said-and-done',
     video: 'mD_IvsomgLc',
-    artist: 'Arjan Dhillon',
+    artist: 'Arjan Dhillon & Qarn Mallhi',
     song: 'Said & Done',
-    suffix: 'Qarn Mallhi',
     director: 'Mani Mallhi',
     date: '2026-10-05T21:30:06-07:00',
     duration: 'PT3M13S',
