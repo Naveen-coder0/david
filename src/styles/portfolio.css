@@ -221,6 +221,16 @@ main:focus { outline: none; }
   color: rgba(255,255,255,.82);
   text-wrap: balance;
 }
+.about-highlights {
+  margin-top: 2.6em;
+  display: grid;
+  gap: .65em;
+  font-size: clamp(16px, 1.3vw, 20px);
+  line-height: 1.55;
+  letter-spacing: .08em;
+  color: #fff;
+  text-wrap: balance;
+}
 .about-collaborators {
   margin-top: 3.4em;
 }
@@ -277,6 +287,7 @@ main:focus { outline: none; }
 .enhanced .about-copy.is-visible > *:nth-child(3) { transition-delay: 150ms; }
 .enhanced .about-copy.is-visible > *:nth-child(4) { transition-delay: 210ms; }
 .enhanced .about-copy.is-visible > *:nth-child(5) { transition-delay: 270ms; }
+.enhanced .about-copy.is-visible > *:nth-child(6) { transition-delay: 330ms; }
 
 /* A fixed mobile bar and a full-screen navigation layer. */
 @media (max-width: 768px) {

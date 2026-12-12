@@ -6,6 +6,7 @@ export interface CollaboratorGroup {
 export interface StudioAbout {
   readonly agency: string;
   readonly founders: string;
+  readonly highlights: readonly string[];
   readonly collaborators: readonly CollaboratorGroup[];
 }
 
@@ -94,6 +95,10 @@ export const studio: StudioConfig = {
     agency:
       'Brownwest Originals is a Vancouver-based media agency specializing in video production, creative direction and artist branding.',
     founders: 'Founded by brothers Qarn Mallhi and Mani Mallhi.',
+    highlights: [
+      'The biggest creative agency in Punjabi music.',
+      'Over 3.2 billion views on YouTube.',
+    ],
     collaborators: [
       {
         label: 'Artists',

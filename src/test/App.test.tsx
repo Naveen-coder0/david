@@ -69,6 +69,12 @@ describe('Brownwest Originals App', () => {
       screen.getByText(/Founded by brothers Qarn Mallhi and Mani Mallhi\./i),
     ).toBeInTheDocument();
     expect(
+      screen.getByText(/The biggest creative agency in Punjabi music\./i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Over 3\.2 billion views on YouTube\./i),
+    ).toBeInTheDocument();
+    expect(
       screen.getByText(
         /Diljit Dosanjh · Karan Aujla · Arjan Dhillon · Nimrat Khaira · Amrinder Gill/i,
       ),

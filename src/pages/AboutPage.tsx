@@ -7,6 +7,12 @@ export function AboutPage() {
       <p className="about-lead">{studio.about.agency}</p>
       <p className="about-founders">{studio.about.founders}</p>
 
+      <div className="about-highlights">
+        {studio.about.highlights.map((line) => (
+          <p key={line}>{line}</p>
+        ))}
+      </div>
+
       <section className="about-collaborators" aria-label="Collaborators">
         <h2>Collaborators Include</h2>
         {studio.about.collaborators.map((group) => (
