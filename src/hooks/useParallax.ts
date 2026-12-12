@@ -33,11 +33,11 @@ export function useParallax(
       const scrollRatio = Math.max(0, Math.min(1, window.scrollY / docMax));
       document.documentElement.style.setProperty(
         '--bg-shift',
-        `${(-scrollRatio * 80).toFixed(2)}px`,
+        `${(-scrollRatio * 48).toFixed(2)}px`,
       );
       document.documentElement.style.setProperty(
         '--bg-sway',
-        `${(Math.sin(scrollRatio * Math.PI * 2) * 16).toFixed(2)}px`,
+        `${(Math.sin(scrollRatio * Math.PI * 2) * 10).toFixed(2)}px`,
       );
 
       for (const tile of tiles) {
