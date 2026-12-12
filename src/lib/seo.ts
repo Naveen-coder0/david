@@ -40,6 +40,15 @@ export function getPageMeta(pathname: string): PageMeta {
       ogImage: `https://i.ytimg.com/vi/${lead.video}/maxresdefault.jpg`,
     };
   }
+  if (normalized === '/about') {
+    const lead = films[0]!;
+    return {
+      title: `About — ${studio.name}`,
+      description: `${studio.about.agency} ${studio.about.founders}`,
+      ogType: 'website',
+      ogImage: `https://i.ytimg.com/vi/${lead.video}/maxresdefault.jpg`,
+    };
+  }
   if (normalized === '/bio') {
     const lead = films[0]!;
     return {
@@ -86,7 +95,7 @@ export function buildVideoJsonLd(film: Film): string {
 }
 
 export function getPrerenderRoutes(): string[] {
-  return ['/', '/producer', '/bio', ...films.map((film) => `/${film.slug}`)];
+  return ['/', '/producer', '/about', '/bio', ...films.map((film) => `/${film.slug}`)];
 }
 
 export function renderHeadTags(pathname: string): string {

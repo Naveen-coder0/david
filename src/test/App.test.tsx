@@ -48,6 +48,22 @@ describe('Brownwest Originals App', () => {
     ).toBeInTheDocument();
   });
 
+  it('renders About page with agency and founders text', () => {
+    renderAt('/about');
+    expect(screen.getByRole('link', { name: 'about' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+    expect(
+      screen.getByText(
+        /Brownwest Originals is a Vancouver-based media agency specializing in video production, creative direction and artist branding\./i,
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Founded by brothers Qarn Mallhi and Mani Mallhi\./i),
+    ).toBeInTheDocument();
+  });
+
   it('renders Contact page with studio details and YouTube still link', () => {
     renderAt('/bio');
     expect(screen.getByRole('link', { name: 'contact' })).toHaveAttribute(

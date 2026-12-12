@@ -3,6 +3,11 @@ export interface Director {
   readonly account: string;
 }
 
+export interface StudioAbout {
+  readonly agency: string;
+  readonly founders: string;
+}
+
 export interface StudioConfig {
   readonly name: string;
   readonly email: string;
@@ -10,6 +15,7 @@ export interface StudioConfig {
   readonly directors: readonly Director[];
   readonly role: string;
   readonly bio: string;
+  readonly about: StudioAbout;
   readonly contactStill: StillName;
   readonly contactFilm: string;
 }
@@ -62,6 +68,11 @@ export const studio: StudioConfig = {
   ],
   role: 'Direction, production & editing',
   bio: 'Collaborators include Karan Aujla, Arjan Dhillon, Amrinder Gill, Josh Brar, Rehaan Records, Brown Studios, Panj-aab Records.',
+  about: {
+    agency:
+      'Brownwest Originals is a Vancouver-based media agency specializing in video production, creative direction and artist branding.',
+    founders: 'Founded by brothers Qarn Mallhi and Mani Mallhi.',
+  },
   contactStill: 'one-call-away-table',
   contactFilm: 'one-call-away',
 };
@@ -177,6 +188,7 @@ export const productionFilms: readonly Film[] = [...films].sort(
 export const NAV_ITEMS = [
   { label: 'director', to: '/' },
   { label: 'producer', to: '/producer' },
+  { label: 'about', to: '/about' },
   { label: 'contact', to: '/bio' },
 ] as const;
 

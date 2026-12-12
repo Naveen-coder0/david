@@ -77,7 +77,9 @@ describe('portfolio data integrity', () => {
   });
 
   it('generates SEO metadata, JSON-LD, and prerender routes', () => {
-    expect(getPrerenderRoutes()).toHaveLength(10);
+    expect(getPrerenderRoutes()).toHaveLength(11);
+    expect(getPrerenderRoutes()).toContain('/about');
+    expect(getPageMeta('/about').title).toBe('About — Brownwest Originals');
     const meta = getPageMeta('/counting-gems');
     expect(meta.title).toBe('Arjan Dhillon "Counting Gems" — Brownwest Originals');
     expect(meta.ogType).toBe('video.other');
