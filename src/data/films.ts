@@ -67,7 +67,7 @@ export const STILL_DIMENSIONS = {
   'spotify-gal-baat-production': { width: 1280, height: 609 },
   'spotify-gal-baat': { width: 1280, height: 720 },
   'take-it-easy-production': { width: 1280, height: 720 },
-  'take-it-easy': { width: 833, height: 471 },
+  'take-it-easy': { width: 1024, height: 584 },
   'that-girl-production': { width: 1280, height: 720 },
   'that-girl': { width: 1019, height: 574 },
   'top-fella-production': { width: 912, height: 720 },
@@ -83,7 +83,7 @@ export const STILL_DIMENSIONS = {
   'wytb-production': { width: 1280, height: 720 },
   'wytb': { width: 1024, height: 584 },
   'yeah-naah-production': { width: 1280, height: 720 },
-  'yeah-naah': { width: 1280, height: 720 },
+  'yeah-naah': { width: 1024, height: 584 },
 } as const;
 
 export type StillName = keyof typeof STILL_DIMENSIONS;
@@ -118,7 +118,7 @@ export const STILL_VERSIONS: Record<StillName, string> = {
   'spotify-gal-baat-production': '50d1d89d',
   'spotify-gal-baat': '61a39fc6',
   'take-it-easy-production': 'ef3217cc',
-  'take-it-easy': '99426a97',
+  'take-it-easy': '37285496',
   'that-girl-production': 'be798c28',
   'that-girl': 'ad534ea0',
   'top-fella-production': 'cae2d7c2',
@@ -134,7 +134,7 @@ export const STILL_VERSIONS: Record<StillName, string> = {
   'wytb-production': 'd88102cc',
   'wytb': 'b9659623',
   'yeah-naah-production': 'a16c7348',
-  'yeah-naah': 'c83f0cfe',
+  'yeah-naah': 'b1c8230c',
 };
 
 export const studio: StudioConfig = {
@@ -385,11 +385,11 @@ export const films: readonly Film[] = [
     director: 'Qarn Mallhi',
     date: '2023-02-16T04:30:21-08:00',
     duration: 'PT2M54S',
-    position: '50% 28%',
-    mobile: '50% 30%',
+    position: '50% 42%',
+    mobile: '49% 42%',
     production: '50% 35%',
     poster: 'take-it-easy',
-    posterPosition: '50% 28%',
+    posterPosition: '50% 42%',
   },
   {
     slug: 'wytb',
