@@ -1,5 +1,4 @@
-import { Link } from 'react-router-dom';
-import { studio } from '../data/films';
+import { contactMailtoUrl, instagramUrl, studio } from '../data/films';
 
 export function AboutPage() {
   return (
@@ -7,9 +6,26 @@ export function AboutPage() {
       <h1>About</h1>
       <p className="about-lead">{studio.about.agency}</p>
       <p className="about-founders">{studio.about.founders}</p>
-      <div className="about-links">
-        <Link to="/">View work</Link>
-        <Link to="/bio">Inquiries</Link>
+
+      <section className="about-collaborators" aria-label="Collaborators">
+        <h2>Collaborators Include</h2>
+        {studio.about.collaborators.map((group) => (
+          <div className="about-group" key={group.label}>
+            <h3>{group.label}</h3>
+            <p>{group.items.join(' · ')}</p>
+          </div>
+        ))}
+      </section>
+
+      <div className="about-contact">
+        <a
+          href={instagramUrl(studio.instagram)}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {studio.instagramDisplay}
+        </a>
+        <a href={contactMailtoUrl()}>{studio.email}</a>
       </div>
     </div>
   );

@@ -7,7 +7,6 @@ import {
   filmDisplayTitle,
   films,
   productionFilms,
-  studio,
 } from '../data/films';
 import { buildVideoJsonLd, getPageMeta, getPrerenderRoutes } from '../lib/seo';
 
@@ -73,11 +72,10 @@ describe('portfolio data integrity', () => {
       expect(STILL_DIMENSIONS[`${film.slug}-production` as StillName]).toBeDefined();
       expect(STILL_DIMENSIONS[film.poster]).toBeDefined();
     }
-    expect(STILL_DIMENSIONS[studio.contactStill]).toBeDefined();
   });
 
   it('generates SEO metadata, JSON-LD, and prerender routes', () => {
-    expect(getPrerenderRoutes()).toHaveLength(11);
+    expect(getPrerenderRoutes()).toHaveLength(10);
     expect(getPrerenderRoutes()).toContain('/about');
     expect(getPageMeta('/about').title).toBe('About — Brownwest Originals');
     const meta = getPageMeta('/counting-gems');

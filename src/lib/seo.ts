@@ -49,15 +49,6 @@ export function getPageMeta(pathname: string): PageMeta {
       ogImage: `https://i.ytimg.com/vi/${lead.video}/maxresdefault.jpg`,
     };
   }
-  if (normalized === '/bio') {
-    const lead = films[0]!;
-    return {
-      title: `Contact — ${studio.name}`,
-      description: `Contact ${studio.name}. ${studio.bio}`,
-      ogType: 'website',
-      ogImage: `https://i.ytimg.com/vi/${lead.video}/maxresdefault.jpg`,
-    };
-  }
   const slug = normalized.slice(1);
   const film = slug ? findFilmBySlug(slug) : undefined;
   if (film) {
@@ -72,7 +63,7 @@ export function getPageMeta(pathname: string): PageMeta {
   const lead = films[0]!;
   return {
     title: studio.name,
-    description: `${studio.name}. ${studio.role}. ${studio.bio}`,
+    description: `${studio.about.agency} ${studio.about.founders}`,
     ogType: 'website',
     ogImage: `https://i.ytimg.com/vi/${lead.video}/maxresdefault.jpg`,
   };
@@ -95,7 +86,7 @@ export function buildVideoJsonLd(film: Film): string {
 }
 
 export function getPrerenderRoutes(): string[] {
-  return ['/', '/producer', '/about', '/bio', ...films.map((film) => `/${film.slug}`)];
+  return ['/', '/producer', '/about', ...films.map((film) => `/${film.slug}`)];
 }
 
 export function renderHeadTags(pathname: string): string {

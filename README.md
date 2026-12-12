@@ -14,11 +14,11 @@ Responsive director and producer portfolio built with **React 19**, **TypeScript
 ## Project Structure
 
 - `src/data/films.ts`: Typed studio metadata, 7 films, YouTube IDs, focal points, and intrinsic WebP dimensions.
-- `src/pages/`: `GalleryPage` (Director & Producer views), `ContactPage` (`/bio`), and `ProjectPage` (`/<slug>`).
+- `src/pages/`: `GalleryPage` (Director & Producer views), `AboutPage` (`/about`), and `ProjectPage` (`/<slug>`).
 - `src/components/`: `Header` (desktop + accessible mobile drawer), `FilmTile`, `PageLoader`, and `RouteProgress`.
 - `src/hooks/`: `useReveal` (`IntersectionObserver` scroll/entrance animations) and `useReducedMotion`.
 - `src/lib/seo.ts`: Per-route metadata, OpenGraph tags, and `VideoObject` JSON-LD generator.
-- `scripts/prerender.mjs`: Renders static HTML into `dist/` for `/`, `/producer`, `/bio`, and every film route, plus `404.html`.
+- `scripts/prerender.mjs`: Renders static HTML into `dist/` for `/`, `/producer`, `/about`, and every film route, plus `404.html`.
 - `public/assets/`: Self-hosted `Bebas Neue` and `Alegreya Sans` fonts, WebP stills, SVG icon, and Cloudflare/Netlify cache `_headers`.
 - `vercel.json`: Clean URL routing and immutable `/assets/` cache headers for Vercel deployment.
 

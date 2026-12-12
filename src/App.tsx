@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Route, Routes, useLocation } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Header } from './components/Header';
 import { PageLoader } from './components/PageLoader';
 import { RouteProgress } from './components/RouteProgress';
@@ -8,16 +8,14 @@ import { useReducedMotion } from './hooks/useReducedMotion';
 import { useReveal } from './hooks/useReveal';
 import { getPageMeta, normalizeRoutePath } from './lib/seo';
 import { AboutPage } from './pages/AboutPage';
-import { ContactPage } from './pages/ContactPage';
 import { GalleryPage } from './pages/GalleryPage';
 import { ProjectPage } from './pages/ProjectPage';
 
-function getMainInfo(pathname: string): { type: 'gallery' | 'about' | 'contact' | 'project'; slug: string } {
+function getMainInfo(pathname: string): { type: 'gallery' | 'about' | 'project'; slug: string } {
   const normalized = normalizeRoutePath(pathname);
   if (normalized === '/') return { type: 'gallery', slug: '' };
   if (normalized === '/producer') return { type: 'gallery', slug: 'producer' };
-  if (normalized === '/about') return { type: 'about', slug: 'about' };
-  if (normalized === '/bio') return { type: 'contact', slug: 'bio' };
+  if (normalized === '/about' || normalized === '/bio') return { type: 'about', slug: 'about' };
   return { type: 'project', slug: normalized.slice(1) };
 }
 
@@ -153,7 +151,7 @@ export function App() {
           <Route path="/" element={<GalleryPage mode="director" />} />
           <Route path="/producer/*" element={<GalleryPage mode="producer" />} />
           <Route path="/about/*" element={<AboutPage />} />
-          <Route path="/bio/*" element={<ContactPage />} />
+          <Route path="/bio/*" element={<Navigate to="/about" replace />} />
           <Route path="/:slug/*" element={<ProjectPage />} />
           <Route path="*" element={<GalleryPage mode="director" />} />
         </Routes>

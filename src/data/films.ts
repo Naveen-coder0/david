@@ -1,23 +1,19 @@
-export interface Director {
-  readonly name: string;
-  readonly account: string;
+export interface CollaboratorGroup {
+  readonly label: string;
+  readonly items: readonly string[];
 }
 
 export interface StudioAbout {
   readonly agency: string;
   readonly founders: string;
+  readonly collaborators: readonly CollaboratorGroup[];
 }
 
 export interface StudioConfig {
   readonly name: string;
   readonly email: string;
   readonly instagram: string;
-  readonly directors: readonly Director[];
-  readonly role: string;
-  readonly bio: string;
-  readonly about: StudioAbout;
-  readonly contactStill: StillName;
-  readonly contactFilm: string;
+  readonly instagramDisplay: string;
 }
 
 export interface Film {
@@ -42,7 +38,6 @@ export const STILL_DIMENSIONS = {
   'counting-gems-production': { width: 1076, height: 720 },
   'counting-gems': { width: 1024, height: 685 },
   'one-call-away-production': { width: 956, height: 720 },
-  'one-call-away-table': { width: 956, height: 720 },
   'one-call-away': { width: 1600, height: 1198 },
   'said-and-done-portrait': { width: 1280, height: 720 },
   'said-and-done-production': { width: 1280, height: 720 },
@@ -59,22 +54,38 @@ export const STILL_DIMENSIONS = {
 
 export type StillName = keyof typeof STILL_DIMENSIONS;
 
-export const studio: StudioConfig = {
+export const studio: StudioConfig & { readonly about: StudioAbout } = {
   name: 'Brownwest Originals',
   email: 'brownwestmedia@gmail.com',
-  instagram: 'brownwestoriginals',
-  directors: [
-    { name: 'Mani Mallhi', account: 'mani.mallhi' },
-  ],
-  role: 'Direction, production & editing',
-  bio: 'Collaborators include Karan Aujla, Arjan Dhillon, Amrinder Gill, Josh Brar, Rehaan Records, Brown Studios, Panj-aab Records.',
+  instagram: 'BrownwestOriginals',
+  instagramDisplay: 'Instagram.com/BrownwestOriginals',
   about: {
     agency:
       'Brownwest Originals is a Vancouver-based media agency specializing in video production, creative direction and artist branding.',
     founders: 'Founded by brothers Qarn Mallhi and Mani Mallhi.',
+    collaborators: [
+      {
+        label: 'Artists',
+        items: [
+          'Diljit Dosanjh',
+          'Karan Aujla',
+          'Arjan Dhillon',
+          'Nimrat Khaira',
+          'Amrinder Gill',
+        ],
+      },
+      {
+        label: 'Brands & Media',
+        items: [
+          'Spotify',
+          'Stake',
+          'Billboard',
+          'Rolling Loud',
+          'Live Nation',
+        ],
+      },
+    ],
   },
-  contactStill: 'one-call-away-table',
-  contactFilm: 'one-call-away',
 };
 
 export const films: readonly Film[] = [
@@ -189,7 +200,6 @@ export const NAV_ITEMS = [
   { label: 'director', to: '/' },
   { label: 'producer', to: '/producer' },
   { label: 'about', to: '/about' },
-  { label: 'contact', to: '/bio' },
 ] as const;
 
 export const filmDisplayTitle = (film: Film): string =>
@@ -197,9 +207,6 @@ export const filmDisplayTitle = (film: Film): string =>
 
 export const youtubeWatchUrl = (videoId: string): string =>
   `https://www.youtube.com/watch?v=${videoId}`;
-
-export const youtubePlaylistUrl = (): string =>
-  `https://www.youtube.com/watch_videos?video_ids=${films.map((f) => f.video).join(',')}`;
 
 export const instagramUrl = (handle: string): string =>
   `https://www.instagram.com/${handle}/`;

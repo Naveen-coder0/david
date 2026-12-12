@@ -48,12 +48,13 @@ describe('Brownwest Originals App', () => {
     ).toBeInTheDocument();
   });
 
-  it('renders About page with agency and founders text', () => {
+  it('renders About page with agency, collaborators, Instagram, and Gmail', () => {
     renderAt('/about');
     expect(screen.getByRole('link', { name: 'about' })).toHaveAttribute(
       'aria-current',
       'page',
     );
+    expect(screen.queryByRole('link', { name: 'contact' })).not.toBeInTheDocument();
     expect(
       screen.getByText(
         /Brownwest Originals is a Vancouver-based media agency specializing in video production, creative direction and artist branding\./i,
@@ -62,28 +63,31 @@ describe('Brownwest Originals App', () => {
     expect(
       screen.getByText(/Founded by brothers Qarn Mallhi and Mani Mallhi\./i),
     ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        /Diljit Dosanjh · Karan Aujla · Arjan Dhillon · Nimrat Khaira · Amrinder Gill/i,
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Spotify · Stake · Billboard · Rolling Loud · Live Nation/i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: 'Instagram.com/BrownwestOriginals' }),
+    ).toHaveAttribute('href', 'https://www.instagram.com/BrownwestOriginals/');
+    expect(
+      screen.getByRole('link', { name: 'brownwestmedia@gmail.com' }),
+    ).toHaveAttribute(
+      'href',
+      expect.stringContaining('mailto:brownwestmedia@gmail.com'),
+    );
   });
 
-  it('renders Contact page with studio details and YouTube still link', () => {
+  it('redirects legacy /bio route to About', () => {
     renderAt('/bio');
-    expect(screen.getByRole('link', { name: 'contact' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'about' })).toHaveAttribute(
       'aria-current',
       'page',
     );
-    expect(
-      screen.getByRole('heading', { name: 'Brownwest Originals' }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(/Collaborators include Karan Aujla, Arjan Dhillon, Amrinder Gill, Josh Brar, Rehaan Records, Brown Studios, Panj-aab Records\./i),
-    ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Mani Mallhi' })).toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: 'Qarn Mallhi' })).not.toBeInTheDocument();
-    expect(
-      screen.getByRole('link', { name: 'brownwestmedia@gmail.com' }),
-    ).toHaveAttribute('href', expect.stringContaining('mailto:brownwestmedia@gmail.com'));
-    expect(
-      screen.getByRole('link', { name: 'Watch One Call Away on YouTube' }),
-    ).toHaveAttribute('href', 'https://www.youtube.com/watch?v=r8lVDl85qyE');
   });
 
   it('renders project route with YouTube poster redirect', () => {
