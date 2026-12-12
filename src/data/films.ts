@@ -39,7 +39,7 @@ export interface Film {
 
 export const STILL_DIMENSIONS = {
   'bachke-bachke-production': { width: 1280, height: 629 },
-  'bachke-bachke': { width: 1021, height: 495 },
+  'bachke-bachke': { width: 1024, height: 507 },
   'blooming-production': { width: 956, height: 720 },
   'blooming': { width: 1018, height: 766 },
   'coachella-documentary-production': { width: 1280, height: 720 },
@@ -90,7 +90,7 @@ export type StillName = keyof typeof STILL_DIMENSIONS;
 
 export const STILL_VERSIONS: Record<StillName, string> = {
   'bachke-bachke-production': '80a90a6f',
-  'bachke-bachke': '4316b485',
+  'bachke-bachke': '912dd78c',
   'blooming-production': '88c446ef',
   'blooming': '9350b2d5',
   'coachella-documentary-production': '60eb6de2',
@@ -483,11 +483,11 @@ export const films: readonly Film[] = [
     director: 'Qarn Mallhi',
     date: '2023-11-15T20:30:12-08:00',
     duration: 'PT3M54S',
-    position: '46% 52%',
-    mobile: '46% 52%',
+    position: '48% 46%',
+    mobile: '48% 46%',
     production: '45% 35%',
     poster: 'bachke-bachke',
-    posterPosition: '46% 52%',
+    posterPosition: '48% 46%',
   },
   {
     slug: 'who-they',
