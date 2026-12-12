@@ -33,8 +33,8 @@ function readWebpSize(filePath: string): { width: number; height: number } {
 }
 
 describe('portfolio data integrity', () => {
-  it('has 22 unique films matching expected homepage order and titles', () => {
-    expect(films).toHaveLength(22);
+  it('has 23 unique films matching expected homepage order and titles', () => {
+    expect(films).toHaveLength(23);
     const slugs = new Set(films.map((f) => f.slug));
     expect(slugs.size).toBe(films.length);
 
@@ -48,6 +48,7 @@ describe('portfolio data integrity', () => {
       'Spotify Gal Baat ft. Amrinder Gill',
       'Arjan Dhillon "One Call Away" feat. Jazzy B',
     ]);
+    expect(titles).toContain('Karan Aujla "Fallin Apart"');
     expect(titles.at(-1)).toBe('Karan Aujla "Who They"');
   });
 
@@ -76,7 +77,7 @@ describe('portfolio data integrity', () => {
   });
 
   it('generates SEO metadata, JSON-LD, and prerender routes', () => {
-    expect(getPrerenderRoutes()).toHaveLength(25);
+    expect(getPrerenderRoutes()).toHaveLength(26);
     expect(getPrerenderRoutes()).toContain('/about');
     expect(getPageMeta('/about').title).toBe('About — Brownwest Originals');
     const meta = getPageMeta('/counting-gems');

@@ -34,6 +34,11 @@ describe('Brownwest Originals App', () => {
     ).toHaveAttribute('href', 'https://www.youtube.com/watch?v=-JCf5fIVRNA');
     expect(
       screen.getByRole('link', {
+        name: /Watch Karan Aujla "Fallin Apart" on YouTube/i,
+      }),
+    ).toHaveAttribute('href', 'https://www.youtube.com/watch?v=VbOgch_i3qg');
+    expect(
+      screen.getByRole('link', {
         name: /Watch Karan Aujla "Who They" on YouTube/i,
       }),
     ).toHaveAttribute('href', 'https://www.youtube.com/watch?v=wBw6Leb5F2U');
