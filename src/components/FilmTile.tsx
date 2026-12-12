@@ -12,21 +12,14 @@ import { warmYouTubeOrigin } from '../lib/warmYouTube';
 export interface FilmTileProps {
   readonly film: Film;
   readonly index: number;
-  readonly producer?: boolean;
 }
 
-export function FilmTile({ film, index, producer = false }: FilmTileProps) {
-  const stillName: StillName = producer
-    ? (`${film.slug}-production` as StillName)
-    : (film.slug as StillName);
+export function FilmTile({ film, index }: FilmTileProps) {
+  const stillName: StillName = film.slug as StillName;
   const { width, height } = STILL_DIMENSIONS[stillName];
-  const focus = producer ? film.production : film.position;
-  const mobileFocus = producer
-    ? (film.productionMobile ?? focus)
-    : (film.mobile ?? focus);
-  const title = producer
-    ? `"${film.song}" // ${film.director}`
-    : filmDisplayTitle(film);
+  const focus = film.position;
+  const mobileFocus = film.mobile ?? focus;
+  const title = filmDisplayTitle(film);
 
   const tileStyle = {
     '--focus': focus,

@@ -457,13 +457,8 @@ export const films: readonly Film[] = [
   },
 ];
 
-export const productionFilms: readonly Film[] = [...films].sort(
-  (a, b) => Date.parse(b.date) - Date.parse(a.date),
-);
-
 export const NAV_ITEMS = [
-  { label: 'director', to: '/' },
-  { label: 'producer', to: '/producer' },
+  { label: 'home', to: '/' },
   { label: 'about', to: '/about' },
 ] as const;
 

@@ -13,8 +13,7 @@ import { ProjectPage } from './pages/ProjectPage';
 
 function getMainInfo(pathname: string): { type: 'gallery' | 'about' | 'project'; slug: string } {
   const normalized = normalizeRoutePath(pathname);
-  if (normalized === '/') return { type: 'gallery', slug: '' };
-  if (normalized === '/producer') return { type: 'gallery', slug: 'producer' };
+  if (normalized === '/' || normalized === '/producer') return { type: 'gallery', slug: '' };
   if (normalized === '/about' || normalized === '/bio') return { type: 'about', slug: 'about' };
   return { type: 'project', slug: normalized.slice(1) };
 }
@@ -148,12 +147,12 @@ export function App() {
         onAnimationEnd={() => setEntering(false)}
       >
         <Routes>
-          <Route path="/" element={<GalleryPage mode="director" />} />
-          <Route path="/producer/*" element={<GalleryPage mode="producer" />} />
+          <Route path="/" element={<GalleryPage />} />
           <Route path="/about/*" element={<AboutPage />} />
           <Route path="/bio/*" element={<Navigate to="/about" replace />} />
+          <Route path="/producer/*" element={<Navigate to="/" replace />} />
           <Route path="/:slug/*" element={<ProjectPage />} />
-          <Route path="*" element={<GalleryPage mode="director" />} />
+          <Route path="*" element={<GalleryPage />} />
         </Routes>
       </main>
     </>

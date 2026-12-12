@@ -6,7 +6,6 @@ import {
   type StillName,
   filmDisplayTitle,
   films,
-  productionFilms,
 } from '../data/films';
 import { buildVideoJsonLd, getPageMeta, getPrerenderRoutes } from '../lib/seo';
 
@@ -52,15 +51,6 @@ describe('portfolio data integrity', () => {
     expect(titles.at(-1)).toBe('Karan Aujla "Who They"');
   });
 
-  it('sorts producer gallery newest-first', () => {
-    const timestamps = productionFilms.map((f) => Date.parse(f.date));
-    for (let i = 1; i < timestamps.length; i++) {
-      expect(timestamps[i - 1]!).toBeGreaterThanOrEqual(timestamps[i]!);
-    }
-    expect(productionFilms[0]?.slug).toBe('spotify-gal-baat');
-    expect(productionFilms.at(-1)?.slug).toBe('on-top');
-  });
-
   it('verifies all stills exist on disk with matching dimensions', () => {
     const stillsDir = path.resolve(process.cwd(), 'public/assets/stills');
     for (const [name, expected] of Object.entries(STILL_DIMENSIONS)) {
@@ -77,7 +67,8 @@ describe('portfolio data integrity', () => {
   });
 
   it('generates SEO metadata, JSON-LD, and prerender routes', () => {
-    expect(getPrerenderRoutes()).toHaveLength(26);
+    expect(getPrerenderRoutes()).toHaveLength(25);
+    expect(getPrerenderRoutes()).not.toContain('/producer');
     expect(getPrerenderRoutes()).toContain('/about');
     expect(getPageMeta('/about').title).toBe('About — Brownwest Originals');
     const meta = getPageMeta('/counting-gems');

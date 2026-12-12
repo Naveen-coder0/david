@@ -4,7 +4,6 @@ import {
   filmDisplayTitle,
   films,
   findFilmBySlug,
-  productionFilms,
   studio,
   youtubeWatchUrl,
 } from '../data/films';
@@ -31,15 +30,6 @@ export function normalizeRoutePath(pathname: string): string {
 
 export function getPageMeta(pathname: string): PageMeta {
   const normalized = normalizeRoutePath(pathname);
-  if (normalized === '/producer') {
-    const lead = productionFilms[0] ?? films[0]!;
-    return {
-      title: `Producer — ${studio.name}`,
-      description: `Music videos produced by ${studio.name}.`,
-      ogType: 'website',
-      ogImage: `https://i.ytimg.com/vi/${lead.video}/maxresdefault.jpg`,
-    };
-  }
   if (normalized === '/about') {
     const lead = films[0]!;
     return {
@@ -86,7 +76,7 @@ export function buildVideoJsonLd(film: Film): string {
 }
 
 export function getPrerenderRoutes(): string[] {
-  return ['/', '/producer', '/about', ...films.map((film) => `/${film.slug}`)];
+  return ['/', '/about', ...films.map((film) => `/${film.slug}`)];
 }
 
 export function renderHeadTags(pathname: string): string {

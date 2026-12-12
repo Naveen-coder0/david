@@ -12,10 +12,13 @@ function renderAt(path: string) {
 }
 
 describe('Brownwest Originals App', () => {
-  it('renders Director gallery with direct YouTube links in new tab', () => {
+  it('renders Home gallery with top statement, nav links, and YouTube banners', () => {
     renderAt('/');
-    const directorNav = screen.getByRole('link', { name: 'director' });
-    expect(directorNav).toHaveAttribute('aria-current', 'page');
+    const homeNav = screen.getByRole('link', { name: 'home' });
+    expect(homeNav).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('link', { name: 'about' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'director' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'producer' })).not.toBeInTheDocument();
 
     expect(
       screen.getByText(/The biggest creative agency in Punjabi music\./i),
@@ -25,14 +28,20 @@ describe('Brownwest Originals App', () => {
     ).toBeInTheDocument();
 
     const firstBanner = screen.getByRole('link', {
-      name: /Watch Karan Aujla "Top Fella" on YouTube/i,
+      name: /Watch Arjan Dhillon "Said & Done" Qarn Mallhi on YouTube/i,
     });
     expect(firstBanner).toHaveAttribute(
       'href',
-      'https://www.youtube.com/watch?v=V1aGtu68hC4',
+      'https://www.youtube.com/watch?v=mD_IvsomgLc',
     );
     expect(firstBanner).toHaveAttribute('target', '_blank');
     expect(firstBanner).toHaveAttribute('rel', 'noopener noreferrer');
+
+    expect(
+      screen.getByRole('link', {
+        name: /Watch Karan Aujla "Top Fella" on YouTube/i,
+      }),
+    ).toHaveAttribute('href', 'https://www.youtube.com/watch?v=V1aGtu68hC4');
 
     expect(
       screen.getByRole('link', {
@@ -51,18 +60,12 @@ describe('Brownwest Originals App', () => {
     ).toHaveAttribute('href', 'https://www.youtube.com/watch?v=wBw6Leb5F2U');
   });
 
-  it('renders Producer gallery sorted by date with director credits', () => {
+  it('redirects legacy /producer route to Home', () => {
     renderAt('/producer');
-    expect(screen.getByRole('link', { name: 'producer' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'home' })).toHaveAttribute(
       'aria-current',
       'page',
     );
-    expect(
-      screen.getByText('"Said & Done" // Mani Mallhi'),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText('"Counting Gems" // Mani Mallhi'),
-    ).toBeInTheDocument();
   });
 
   it('renders About page with agency, collaborators, Instagram, and Gmail', () => {
