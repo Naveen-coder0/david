@@ -39,7 +39,7 @@ export interface Film {
 
 export const STILL_DIMENSIONS = {
   'bachke-bachke-production': { width: 1280, height: 629 },
-  'bachke-bachke': { width: 1280, height: 630 },
+  'bachke-bachke': { width: 1021, height: 495 },
   'blooming-production': { width: 956, height: 720 },
   'blooming': { width: 1018, height: 766 },
   'coachella-documentary-production': { width: 1280, height: 720 },
@@ -434,11 +434,11 @@ export const films: readonly Film[] = [
     director: 'Qarn Mallhi',
     date: '2023-11-15T20:30:12-08:00',
     duration: 'PT3M54S',
-    position: '58% 34%',
-    mobile: '60% 34%',
+    position: '46% 52%',
+    mobile: '46% 52%',
     production: '45% 35%',
     poster: 'bachke-bachke',
-    posterPosition: '58% 34%',
+    posterPosition: '46% 52%',
   },
   {
     slug: 'who-they',
