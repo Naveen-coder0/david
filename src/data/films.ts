@@ -35,6 +35,7 @@ export interface Film {
   readonly productionMobile?: string;
   readonly poster: StillName;
   readonly posterPosition?: string;
+  readonly noZoom?: boolean;
 }
 
 export const STILL_DIMENSIONS = {
@@ -49,7 +50,7 @@ export const STILL_DIMENSIONS = {
   'enigma-production': { width: 1076, height: 720 },
   'enigma': { width: 1020, height: 688 },
   'fallin-apart-production': { width: 956, height: 720 },
-  'fallin-apart': { width: 956, height: 720 },
+  'fallin-apart': { width: 1024, height: 767 },
   'idk-how-production': { width: 1280, height: 720 },
   'idk-how': { width: 833, height: 471 },
   'on-top-production': { width: 956, height: 720 },
@@ -100,7 +101,7 @@ export const STILL_VERSIONS: Record<StillName, string> = {
   'enigma-production': 'ac8b035a',
   'enigma': '891988d7',
   'fallin-apart-production': '5af79503',
-  'fallin-apart': '139acbd0',
+  'fallin-apart': 'ce20ff5d',
   'idk-how-production': '380b36e4',
   'idk-how': '7069e43d',
   'on-top-production': 'ca448f58',
@@ -293,6 +294,22 @@ export const films: readonly Film[] = [
     posterPosition: '50% 42%',
   },
   {
+    slug: 'fallin-apart',
+    video: 'VbOgch_i3qg',
+    artist: 'Karan Aujla',
+    song: 'Fallin Apart',
+    director: 'Qarn Mallhi',
+    date: '2023-03-03T04:30:10-08:00',
+    duration: 'PT3M24S',
+    position: '50% 0%',
+    mobile: '50% 0%',
+    production: '50% 35%',
+    productionMobile: '52% 35%',
+    poster: 'fallin-apart',
+    posterPosition: '50% 0%',
+    noZoom: true,
+  },
+  {
     slug: 'wavy',
     video: 'XTp5jaRU3Ws',
     artist: 'Karan Aujla',
@@ -305,21 +322,6 @@ export const films: readonly Film[] = [
     production: '50% 45%',
     poster: 'wavy',
     posterPosition: '50% 52%',
-  },
-  {
-    slug: 'fallin-apart',
-    video: 'VbOgch_i3qg',
-    artist: 'Karan Aujla',
-    song: 'Fallin Apart',
-    director: 'Qarn Mallhi',
-    date: '2023-03-03T04:30:10-08:00',
-    duration: 'PT3M24S',
-    position: '50% 42%',
-    mobile: '55% 42%',
-    production: '50% 35%',
-    productionMobile: '52% 35%',
-    poster: 'fallin-apart',
-    posterPosition: '50% 42%',
   },
   {
     slug: 'sifar-safar',

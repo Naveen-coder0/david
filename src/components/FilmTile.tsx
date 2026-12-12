@@ -30,6 +30,7 @@ export function FilmTile({ film, index }: FilmTileProps) {
     <a
       className="film-tile"
       data-reveal=""
+      data-no-zoom={film.noZoom ? '' : undefined}
       href={youtubeWatchUrl(film.video)}
       target="_blank"
       rel="noopener noreferrer"

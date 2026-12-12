@@ -29,6 +29,7 @@ export function useParallax(
       const vh = window.innerHeight || 900;
       const center = vh * 0.5;
       for (const tile of tiles) {
+        if (tile.hasAttribute('data-no-zoom')) continue;
         const rect = tile.getBoundingClientRect();
         if (rect.bottom < -40 || rect.top > vh + 40) continue;
         const tileCenter = rect.top + rect.height * 0.5;

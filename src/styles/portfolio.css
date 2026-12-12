@@ -147,6 +147,14 @@ main:focus { outline: none; }
   will-change: transform;
 }
 .enhanced .film-tile.is-visible img { --img-scale: 1.03; }
+.film-tile[data-no-zoom] img,
+.film-tile[data-no-zoom]:hover img,
+.enhanced .film-tile[data-no-zoom].is-visible img,
+.enhanced .film-tile[data-no-zoom].is-visible:hover img {
+  --img-scale: 1;
+  --parallax: 0px;
+  transform-origin: 50% 0%;
+}
 .film-tile:focus-visible, .player-poster:focus-visible { outline-offset: -4px; }
 .film-tile h2 {
   pointer-events: none;
