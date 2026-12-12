@@ -1,4 +1,4 @@
-import { type CSSProperties, useEffect, useRef, useState } from 'react';
+import { type CSSProperties } from 'react';
 import {
   type Film,
   STILL_DIMENSIONS,
@@ -27,17 +27,6 @@ export function FilmTile({ film, index, producer = false }: FilmTileProps) {
   const title = producer
     ? `"${film.song}" // ${film.director}`
     : filmDisplayTitle(film);
-  const imgRef = useRef<HTMLImageElement>(null);
-  const [loading, setLoading] = useState(false);
-
-  useEffect(() => {
-    const img = imgRef.current;
-    if (!img || (img.complete && img.naturalWidth > 0)) {
-      setLoading(false);
-      return;
-    }
-    setLoading(true);
-  }, [stillName]);
 
   const tileStyle = {
     '--focus': focus,
@@ -58,17 +47,13 @@ export function FilmTile({ film, index, producer = false }: FilmTileProps) {
       onTouchStart={warmYouTubeOrigin}
     >
       <img
-        ref={imgRef}
         src={stillSrc(stillName)}
         alt=""
         width={width}
         height={height}
-        data-loading={loading ? '' : undefined}
-        fetchPriority={index === 0 ? 'high' : index > 2 ? 'low' : 'auto'}
-        loading={index >= 3 ? 'lazy' : undefined}
-        decoding={index >= 3 ? 'async' : 'sync'}
-        onLoad={() => setLoading(false)}
-        onError={() => setLoading(false)}
+        fetchPriority={index === 0 ? 'high' : index > 5 ? 'low' : 'auto'}
+        loading={index >= 6 ? 'lazy' : undefined}
+        decoding={index >= 6 ? 'async' : 'sync'}
       />
       <h2>
         <span>{title}</span>

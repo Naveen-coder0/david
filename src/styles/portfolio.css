@@ -95,10 +95,6 @@ main:focus { outline: none; }
   height: 50vh;
   background: #080808;
 }
-.film-tile:nth-of-type(n+4) {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 50vh;
-}
 .film-tile:nth-of-type(3n + 1), .film-tile:nth-of-type(3n + 2):last-child { grid-column: 1 / -1; }
 .film-tile img, .player-poster img, .player-poster, .screen iframe {
   position: absolute;
@@ -116,16 +112,6 @@ main:focus { outline: none; }
   will-change: transform;
 }
 .enhanced .film-tile.is-visible img { --img-scale: 1.03; }
-.enhanced .film-tile img[data-loading] { opacity: 0; }
-.enhanced .film-tile:has(img[data-loading])::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  background: linear-gradient(90deg, #060606 0%, #141414 50%, #060606 100%);
-  background-size: 200% 100%;
-  animation: tile-shimmer 1.3s linear infinite;
-}
 .film-tile:focus-visible, .player-poster:focus-visible { outline-offset: -4px; }
 .film-tile h2 {
   pointer-events: none;
@@ -476,10 +462,6 @@ main:focus { outline: none; }
   0% { transform: translateX(-100%) scaleX(.4); }
   50% { transform: translateX(0%) scaleX(.8); }
   100% { transform: translateX(100%) scaleX(.4); }
-}
-@keyframes tile-shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
 }
 @keyframes page-enter {
   from { opacity: 0; transform: translateY(18px); }

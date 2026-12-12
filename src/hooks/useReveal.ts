@@ -2,7 +2,7 @@ import { type RefObject, useEffect } from 'react';
 
 /**
  * Observes elements marked with `[data-reveal]` inside `containerRef` and adds
- * `.is-visible` when they enter (or are already within) the viewport.
+ * `.is-visible` when they enter (or are already above/within) the viewport.
  */
 export function useReveal(
   containerRef: RefObject<HTMLElement | null>,
@@ -23,47 +23,62 @@ export function useReveal(
       return;
     }
 
+    const pending = new Set<HTMLElement>(items);
     for (const el of items) el.classList.remove('is-visible');
+
+    const revealElement = (el: HTMLElement, delayMs: number) => {
+      if (!pending.has(el)) return;
+      pending.delete(el);
+      el.style.setProperty('--delay', `${Math.min(delayMs, 180)}ms`);
+      el.classList.add('is-visible');
+      observer.unobserve(el);
+    };
 
     const observer = new IntersectionObserver(
       (entries) => {
         let batchDelay = 0;
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
-          const el = entry.target as HTMLElement;
-          el.style.setProperty('--delay', `${Math.min(batchDelay, 180)}ms`);
-          el.classList.add('is-visible');
-          observer.unobserve(el);
+          revealElement(entry.target as HTMLElement, batchDelay);
           batchDelay += 60;
         }
       },
-      { threshold: 0.06, rootMargin: '60px 0px' },
+      { threshold: 0, rootMargin: '140px 0px' },
     );
 
-    const vh = window.innerHeight || 900;
-    let initialBatch = 0;
-    let rafId = 0;
-    const initialItems: HTMLElement[] = [];
-
-    for (const el of items) {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < vh + 40) {
-        el.style.setProperty('--delay', `${Math.min(initialBatch * 60, 180)}ms`);
-        initialItems.push(el);
-        initialBatch++;
-      } else {
-        observer.observe(el);
+    const sweepVisible = () => {
+      if (!pending.size) return;
+      const vh = window.innerHeight || 900;
+      let batchDelay = 0;
+      for (const el of [...pending]) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh + 140) {
+          revealElement(el, batchDelay);
+          batchDelay += 60;
+        }
       }
-    }
+    };
 
-    if (initialItems.length) {
-      rafId = requestAnimationFrame(() => {
-        for (const el of initialItems) el.classList.add('is-visible');
+    for (const el of items) observer.observe(el);
+
+    let scrollRaf = 0;
+    const onScroll = () => {
+      if (!pending.size || scrollRaf) return;
+      scrollRaf = requestAnimationFrame(() => {
+        scrollRaf = 0;
+        sweepVisible();
       });
-    }
+    };
+
+    const initRaf = requestAnimationFrame(sweepVisible);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
 
     return () => {
-      cancelAnimationFrame(rafId);
+      cancelAnimationFrame(initRaf);
+      cancelAnimationFrame(scrollRaf);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
       observer.disconnect();
     };
   }, [containerRef, key, enabled, reducedMotion]);
