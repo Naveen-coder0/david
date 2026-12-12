@@ -43,7 +43,7 @@ describe('portfolio data integrity', () => {
       'Karan Aujla "Top Fella"',
       'Arjan Dhillon "Said & Done" Qarn Mallhi',
       'Karan Aujla "Softly"',
-      'Coachella Documentary ft. Diljit Dosanjh',
+      'Diljit Dosanjh "Coachella Story"',
       'Karan Aujla "Winning Speech"',
       'Spotify Gal Baat ft. Amrinder Gill',
       'Arjan Dhillon "One Call Away" feat. Jazzy B',

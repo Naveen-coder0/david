@@ -29,7 +29,7 @@ describe('Brownwest Originals App', () => {
 
     expect(
       screen.getByRole('link', {
-        name: /Watch Coachella Documentary ft\. Diljit Dosanjh on YouTube/i,
+        name: /Watch Diljit Dosanjh "Coachella Story" on YouTube/i,
       }),
     ).toHaveAttribute('href', 'https://www.youtube.com/watch?v=-JCf5fIVRNA');
     expect(
