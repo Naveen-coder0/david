@@ -88,6 +88,55 @@ export const STILL_DIMENSIONS = {
 
 export type StillName = keyof typeof STILL_DIMENSIONS;
 
+export const STILL_VERSIONS: Record<StillName, string> = {
+  'bachke-bachke-production': '80a90a6f',
+  'bachke-bachke': '4316b485',
+  'blooming-production': '88c446ef',
+  'blooming': '9350b2d5',
+  'coachella-documentary-production': '60eb6de2',
+  'coachella-documentary': '6578cce6',
+  'counting-gems-production': 'f9acfa39',
+  'counting-gems': '4221afc9',
+  'enigma-production': 'ac8b035a',
+  'enigma': '8db952d8',
+  'fallin-apart-production': '5af79503',
+  'fallin-apart': '139acbd0',
+  'idk-how-production': '380b36e4',
+  'idk-how': '7069e43d',
+  'on-top-production': 'ca448f58',
+  'on-top': '0f19e248',
+  'one-call-away-production': '4216bd81',
+  'one-call-away': '8ac1050e',
+  'rawalpindi-production': '1c8d632b',
+  'rawalpindi': 'c000a2e7',
+  'said-and-done-production': '94fab4ae',
+  'said-and-done': '6e4f7460',
+  'sifar-safar-production': '4c2e23a6',
+  'sifar-safar': 'dac05b22',
+  'softly-production': '86785c93',
+  'softly': 'd0ff8c4c',
+  'spotify-gal-baat-production': '50d1d89d',
+  'spotify-gal-baat': '61a39fc6',
+  'take-it-easy-production': 'ef3217cc',
+  'take-it-easy': '99426a97',
+  'that-girl-production': 'be798c28',
+  'that-girl': 'ad534ea0',
+  'top-fella-production': 'cae2d7c2',
+  'top-fella': '1df86ff7',
+  'top-g-production': 'ca3cdab1',
+  'top-g': '3b55d511',
+  'wavy-production': 'd03a5b96',
+  'wavy': '4d398908',
+  'who-they-production': '241f1060',
+  'who-they': '3baeb972',
+  'winning-speech-production': 'd448e4b8',
+  'winning-speech': '80655ec1',
+  'wytb-production': 'd88102cc',
+  'wytb': 'b9659623',
+  'yeah-naah-production': 'a16c7348',
+  'yeah-naah': 'c83f0cfe',
+};
+
 export const studio: StudioConfig = {
   name: 'Brownwest Originals',
   email: 'brownwestmedia@gmail.com',
@@ -475,7 +524,7 @@ export const contactMailtoUrl = (): string =>
   `mailto:${studio.email}?subject=${encodeURIComponent(`${studio.name} Inquiry`)}`;
 
 export const stillSrc = (name: StillName): string =>
-  `/assets/stills/${name}.webp`;
+  `/assets/stills/${name}.webp?v=${STILL_VERSIONS[name]}`;
 
 export const filmCredits = (film: Film): string =>
   `${filmDisplayTitle(film)}. Directed by ${film.director}. Video production by ${studio.name}.`;

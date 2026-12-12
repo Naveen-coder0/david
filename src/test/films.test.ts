@@ -1,8 +1,10 @@
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   STILL_DIMENSIONS,
+  STILL_VERSIONS,
   type StillName,
   filmDisplayTitle,
   films,
@@ -57,6 +59,11 @@ describe('portfolio data integrity', () => {
       const file = path.join(stillsDir, `${name}.webp`);
       expect(existsSync(file), `missing still ${file}`).toBe(true);
       expect(readWebpSize(file)).toEqual(expected);
+      const digest = createHash('sha256')
+        .update(readFileSync(file))
+        .digest('hex')
+        .slice(0, 8);
+      expect(STILL_VERSIONS[name as StillName]).toBe(digest);
     }
 
     for (const film of films) {
