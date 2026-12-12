@@ -62,7 +62,7 @@ main:focus { outline: none; }
 }
 .menu-toggle { display: none; }
 .site-links { display: flex; gap: 1.2em; }
-.site-links a, .wordmark { position: relative; transition: opacity .18s var(--ease); }
+.site-links a, .wordmark { position: relative; text-transform: uppercase; transition: opacity .18s var(--ease); }
 .site-links a::after, .wordmark::after { content: ''; position: absolute; inset: -.7em -.4em; }
 @media (min-width: 769px) {
   .site-links a::before {
@@ -357,7 +357,9 @@ main:focus { outline: none; }
     align-items: center;
     overflow: auto;
     background: #111;
-    font: 400 22px/1.8 var(--humanist);
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.8;
     letter-spacing: .12em;
     opacity: 0;
     visibility: hidden;

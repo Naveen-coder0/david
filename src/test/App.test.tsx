@@ -14,9 +14,9 @@ function renderAt(path: string) {
 describe('Brownwest Originals App', () => {
   it('renders Home gallery with top statement, nav links, and YouTube banners', () => {
     renderAt('/');
-    const homeNav = screen.getByRole('link', { name: 'home' });
+    const homeNav = screen.getByRole('link', { name: 'HOME' });
     expect(homeNav).toHaveAttribute('aria-current', 'page');
-    expect(screen.getByRole('link', { name: 'about' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'ABOUT' })).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'director' })).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'producer' })).not.toBeInTheDocument();
 
@@ -62,7 +62,7 @@ describe('Brownwest Originals App', () => {
 
   it('redirects legacy /producer route to Home', () => {
     renderAt('/producer');
-    expect(screen.getByRole('link', { name: 'home' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'HOME' })).toHaveAttribute(
       'aria-current',
       'page',
     );
@@ -70,7 +70,7 @@ describe('Brownwest Originals App', () => {
 
   it('renders About page with agency, collaborators, Instagram, and Gmail', () => {
     renderAt('/about');
-    expect(screen.getByRole('link', { name: 'about' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'ABOUT' })).toHaveAttribute(
       'aria-current',
       'page',
     );
@@ -110,7 +110,7 @@ describe('Brownwest Originals App', () => {
 
   it('redirects legacy /bio route to About', () => {
     renderAt('/bio');
-    expect(screen.getByRole('link', { name: 'about' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'ABOUT' })).toHaveAttribute(
       'aria-current',
       'page',
     );

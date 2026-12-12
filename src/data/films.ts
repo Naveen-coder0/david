@@ -457,8 +457,8 @@ export const films: readonly Film[] = [
 ];
 
 export const NAV_ITEMS = [
-  { label: 'home', to: '/' },
-  { label: 'about', to: '/about' },
+  { label: 'HOME', to: '/' },
+  { label: 'ABOUT', to: '/about' },
 ] as const;
 
 export const filmDisplayTitle = (film: Film): string =>
