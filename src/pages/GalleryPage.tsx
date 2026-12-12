@@ -14,6 +14,13 @@ export function GalleryPage({ mode }: GalleryPageProps) {
       <h1 className="sr-only">
         {studio.name} — {producer ? 'Producer' : 'Director'}
       </h1>
+      {!producer && (
+        <section className="gallery-hero" data-reveal="" aria-label={studio.name}>
+          {studio.about.highlights.map((line) => (
+            <p key={line}>{line}</p>
+          ))}
+        </section>
+      )}
       {collection.map((film, index) => (
         <FilmTile
           key={`${mode}-${film.slug}`}

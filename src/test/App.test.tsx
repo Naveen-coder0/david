@@ -17,6 +17,13 @@ describe('Brownwest Originals App', () => {
     const directorNav = screen.getByRole('link', { name: 'director' });
     expect(directorNav).toHaveAttribute('aria-current', 'page');
 
+    expect(
+      screen.getByText(/The biggest creative agency in Punjabi music\./i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Over 3\.2 billion views on YouTube\./i),
+    ).toBeInTheDocument();
+
     const firstBanner = screen.getByRole('link', {
       name: /Watch Karan Aujla "Top Fella" on YouTube/i,
     });
