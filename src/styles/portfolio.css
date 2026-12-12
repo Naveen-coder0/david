@@ -24,7 +24,6 @@
   font-family: 'Bebas Neue', 'Arial Narrow', sans-serif;
   font-synthesis: weight style;
   --inset: 1.5vw;
-  --accent: #B93605;
   --ease: cubic-bezier(.33, 0, .2, 1);
   --humanist: 'Alegreya Sans', 'Trebuchet MS', sans-serif;
   -webkit-text-size-adjust: 100%;
@@ -49,14 +48,13 @@ main:focus { outline: none; }
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: var(--inset);
-  background: var(--accent);
+  padding: var(--inset) var(--inset) 0;
   font-size: 15px;
   font-weight: 400;
   line-height: 1;
   letter-spacing: .06em;
 }
-.wordmark { color: #fff; }
+.wordmark { color: rgba(255,255,255,.92); }
 .menu-toggle { display: none; }
 .site-links { display: flex; gap: 1.2em; }
 .site-links a, .wordmark { position: relative; transition: opacity .18s var(--ease); }
@@ -83,7 +81,7 @@ main:focus { outline: none; }
 
 /* Alternating full and half-width film stills. */
 .gallery {
-  margin-top: 0;
+  margin-top: var(--inset);
   display: grid;
   grid-template-columns: repeat(2,minmax(0, 1fr));
 }
@@ -147,8 +145,8 @@ main:focus { outline: none; }
 }
 .film-tile h2 span {
   color: #fff;
-  background: var(--accent);
-  box-shadow: -10px 0 0 0 var(--accent), 10px 0 0 0 var(--accent);
+  background: #000;
+  box-shadow: -10px 0 0 0 #000, 10px 0 0 0 #000;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
@@ -204,7 +202,7 @@ main:focus { outline: none; }
   gap: 6px;
   position: absolute;
   top: calc(50% + 26px);
-  background: var(--accent);
+  background: #000;
   padding: 2px 8px;
   color: #fff;
   font-size: 14px;
@@ -281,12 +279,12 @@ main:focus { outline: none; }
     z-index: 10;
     height: var(--mobile-height);
     padding: 0 var(--inset);
-    background: var(--accent);
+    background: #000;
     transition: background-color .12s linear, opacity .36s var(--ease), transform .4s var(--ease);
   }
   .enhanced .wordmark {
     z-index: 2;
-    color: #fff;
+    color: #eee;
     font: 400 16px/1.1 var(--humanist);
     letter-spacing: .06em;
   }
@@ -301,7 +299,7 @@ main:focus { outline: none; }
     justify-content: center;
     align-items: center;
     overflow: auto;
-    background: var(--accent);
+    background: #111;
     font: 400 22px/1.8 var(--humanist);
     letter-spacing: .12em;
     opacity: 0;
@@ -317,7 +315,7 @@ main:focus { outline: none; }
     z-index: 2;
     width: 48px;
     height: 100%;
-    color: #fff;
+    color: #eee;
   }
   .menu-toggle svg { width: 24px; height: 18px; stroke: currentColor; stroke-width: 1.6; }
   .menu-toggle .close-mark { display: none; }
