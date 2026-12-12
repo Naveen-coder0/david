@@ -58,6 +58,11 @@ describe('Brownwest Originals App', () => {
       screen.getByRole('heading', { name: 'Brownwest Originals' }),
     ).toBeInTheDocument();
     expect(
+      screen.getByText(/Collaborators include Karan Aujla, Arjan Dhillon, Amrinder Gill, Josh Brar, Rehaan Records, Brown Studios, Panj-aab Records\./i),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Mani Mallhi' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Qarn Mallhi' })).not.toBeInTheDocument();
+    expect(
       screen.getByRole('link', { name: 'brownwestmedia@gmail.com' }),
     ).toHaveAttribute('href', expect.stringContaining('mailto:brownwestmedia@gmail.com'));
     expect(

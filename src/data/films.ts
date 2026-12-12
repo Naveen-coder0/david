@@ -58,11 +58,10 @@ export const studio: StudioConfig = {
   email: 'brownwestmedia@gmail.com',
   instagram: 'brownwestoriginals',
   directors: [
-    { name: 'Qarn Mallhi', account: 'qarnmallhi' },
     { name: 'Mani Mallhi', account: 'mani.mallhi' },
   ],
   role: 'Direction, production & editing',
-  bio: 'Selected music videos for Karan Aujla, Arjan Dhillon and Jazzy B. Collaborators include Rehaan Records, Panj-aab Records and Brown Studios.',
+  bio: 'Collaborators include Karan Aujla, Arjan Dhillon, Amrinder Gill, Josh Brar, Rehaan Records, Brown Studios, Panj-aab Records.',
   contactStill: 'one-call-away-table',
   contactFilm: 'one-call-away',
 };
