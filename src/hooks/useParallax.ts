@@ -15,10 +15,9 @@ export function useParallax(
     if (!container) return;
 
     const tiles = [...container.querySelectorAll<HTMLElement>('.film-tile')];
+    if (!tiles.length) return;
 
     if (!enabled || reducedMotion) {
-      document.documentElement.style.removeProperty('--bg-shift');
-      document.documentElement.style.removeProperty('--bg-sway');
       for (const tile of tiles) tile.style.removeProperty('--parallax');
       return;
     }
@@ -29,17 +28,6 @@ export function useParallax(
       rafId = 0;
       const vh = window.innerHeight || 900;
       const center = vh * 0.5;
-      const docMax = Math.max(1, document.documentElement.scrollHeight - vh);
-      const scrollRatio = Math.max(0, Math.min(1, window.scrollY / docMax));
-      document.documentElement.style.setProperty(
-        '--bg-shift',
-        `${(-scrollRatio * 48).toFixed(2)}px`,
-      );
-      document.documentElement.style.setProperty(
-        '--bg-sway',
-        `${(Math.sin(scrollRatio * Math.PI * 2) * 10).toFixed(2)}px`,
-      );
-
       for (const tile of tiles) {
         if (tile.hasAttribute('data-no-zoom')) continue;
         const rect = tile.getBoundingClientRect();
@@ -60,8 +48,6 @@ export function useParallax(
 
     return () => {
       cancelAnimationFrame(rafId);
-      document.documentElement.style.removeProperty('--bg-shift');
-      document.documentElement.style.removeProperty('--bg-sway');
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
     };
